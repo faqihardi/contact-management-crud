@@ -1,0 +1,309 @@
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.header-menu {
+    border-bottom: 3px solid black;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-menu h1 {
+    font-size: 1.5rem;
+    margin: 10px auto;
+    text-align: center;
+}
+
+.header-menu #btn-add {
+    border: none;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px 30px;
+    margin: 20px auto;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.header-menu #btn-add:active{
+    background-color: black;
+    transition: 0.15s;
+}
+
+.section-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 900px) {
+    .section-menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .section-menu {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-card {
+    display: inline-flex;
+    border: 2px solid black;
+    align-items: center;
+    padding: 10px 10px;
+    border-radius: 5px;
+}
+
+.contact-card .img-profile {
+    height: 100px;
+    width: 100px;
+    border: 2px solid black;
+    border-radius: 50%;
+}
+
+.contact-card .img-profile img {
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.contact-card .info-box {
+    display: flex;
+    flex-direction: column;
+    padding-left: 10px;
+}
+
+.contact-card .info-box .info-profile {
+    margin-bottom: 5px;
+}
+
+.contact-card .info-box .btn-action {
+    border: none;
+    color: white;
+    border-radius: 6px;
+    padding: 5px 15px;
+    margin-top: 10px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.info-box .btn-menu .btn-update {
+    display: inline-block;
+    background-color: rgb(255, 170, 0);
+    margin-right: 5px;
+}
+
+.info-box .btn-menu .btn-update:active {
+    background-color: rgb(255, 195, 74);
+    transition: 0.15s;
+}
+
+.info-box .btn-menu .btn-delete {
+    display: inline-block;
+    background-color: rgb(179, 21, 4);
+    margin-left: 5px;
+}
+
+.info-box .btn-menu .btn-delete:active {
+    background-color: rgb(225, 64, 64);
+    transition: 0.15s;
+}
+
+/* Dialog styling */
+dialog {
+    margin: auto;
+    padding: 2rem;
+    border: none;
+    border-radius: 6px;
+    opacity: 0;
+    transition: all 0.3s allow-discrete;
+}
+
+dialog[open] {
+    opacity: 1;
+}
+
+@starting-style {
+    dialog[open] {
+        opacity: 0;
+    }
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0);
+    transition: all 0.3s allow-discrete;
+}
+
+dialog[open]::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+@starting-style {
+    dialog[open]::backdrop {
+        background-color: rgba(0, 0, 0, 0);
+    }
+}
+
+#dialog .exit-form,
+#dialog-delete .exit-delete,
+#box-update .exit-form-update {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+#dialog h2,
+#dialog-delete h2,
+#dialog-delete p,
+#box-update h2 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+
+
+#dialog .form-add,
+#box-update .form-update {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+}
+
+#dialog .exit-form #btn-exit,
+#dialog-delete .exit-delete #btn-exit-delete,
+#box-update .exit-form-update button {
+    color: red;
+    font-weight: bold;
+    border: none;
+    background-color: lightpink;
+    padding: 5px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#dialog .exit-form #btn-exit:active,
+#dialog-delete .exit-delete #btn-exit-delete:active,
+#box-update .exit-form-update button:active {
+    background-color: rgb(233, 144, 157);
+    transition: 0.15s;
+}
+
+#dialog .form-add .input-form,
+#dialog .form-add .submit-form,
+#box-update .form-update .input-form,
+#box-update .form-update .submit-form {
+    font: inherit;
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+#dialog .form-add .submit-form,
+#box-update .form-update .submit-form {
+    cursor: pointer;
+}
+
+#dialog .form-add .submit-form,
+#box-update .form-update .submit-form {
+    border: none;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+
+#dialog .form-add .submit-form:active,
+#box-update .form-update .submit-form:active {
+    background-color: black;
+    transition: 0.1s;
+}
+
+.confirmation-box {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-yes,
+.btn-no {
+    display: inline-block;
+    border: no;
+    padding: 5px 15px;
+    color: white;
+    background-color: black;
+    height: 40px;
+    width: 100px;
+    border-radius: 6px;
+    
+}
+
+.confirmation-box .btn-yes {
+    background-color: rgb(179, 21, 4);
+    color: white;
+    cursor: pointer;
+}
+
+.confirmation-box .btn-yes p {
+    color: white;
+}
+
+.confirmation-box .btn-yes:active {
+    background-color: rgb(225, 64, 64);
+    transition: 0.15s;
+}
+
+.confirmation-box .btn-no {
+    border: 2px solid black;
+    background-color: white;
+    color: black;
+    cursor: pointer;
+}
+
+.confirmation-box .btn-no:active {
+    background-color: rgb(246, 231, 231);
+    transition: 0.15s;
+}
+
+.confirmation-box .btn-no p {
+    color: black;
+}
+
+
+/* Update Form Page */
+#box-update {
+    margin-top: 30px;
+    width: 550px;
+    border: 2px solid black;
+    margin: 100px auto;
+    padding: 32px;
+    border-radius: 6px;
+    align-content: center;
+}
+
+.form-update .name-contact {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+
+
+
+
+
+
+
+
